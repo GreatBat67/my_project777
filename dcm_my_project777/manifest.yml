@@ -1,0 +1,77 @@
+manifest_version: 2
+type: DCM_PROJECT
+default_target: MY_PROJECT777_DCM_METADATA
+targets:
+  MY_PROJECT777_DCM_cicd:
+    account_identifier: KIPI-KIPI_PRIMARY
+    project_name: MY_PROJECT777_CICD_METADATA.DCM_CONFIG.DCM_MY_PROJECT777_CICD
+    project_owner: pseudo_ACCOUNTADMIN
+    templating_config: cicd
+  MY_PROJECT777_DCM_METADATA:
+    account_identifier: KIPI-KIPI_PRIMARY
+    project_name: MY_PROJECT777_CICD_METADATA.DCM_CONFIG.DCM_MY_PROJECT777_DCM_PROJECT
+    project_owner: pseudo_ACCOUNTADMIN
+    templating_config: dcm_project
+  MY_PROJECT777_DCM_main:
+    account_identifier: KIPI-KIPI_PRIMARY
+    project_name: MY_PROJECT777_CICD_METADATA.DCM_CONFIG.DCM_MY_PROJECT777_MAIN
+    project_owner: pseudo_ACCOUNTADMIN
+    templating_config: main
+  MY_PROJECT777_DCM_qa:
+    account_identifier: KIPI-KIPI_PRIMARY
+    project_name: MY_PROJECT777_CICD_METADATA.DCM_CONFIG.DCM_MY_PROJECT777_QA
+    project_owner: pseudo_ACCOUNTADMIN
+    templating_config: qa
+templating:
+  defaults:
+    project_owner_role: pseudo_ACCOUNTADMIN
+    warehouse: github_cicd_demo_wh
+  configurations:
+    cicd:
+      environment: cicd
+      env_suffix: _cicd
+      database: MY_PROJECT777_DEVOPS_DB_cicd
+      schemas:
+      - MANAGEMENT
+      project_name: MY_PROJECT777_CICD_METADATA.DCM_CONFIG.DCM_MY_PROJECT777_CICD
+      project_owner: pseudo_ACCOUNTADMIN
+      roles:
+        DBA_ADMIN: DBA_ADMIN
+        DBA_FR: DBA_FR
+      is_default_target: false
+    dcm_project:
+      environment: dcm_project
+      env_suffix: _dcm_project
+      database: MY_PROJECT777_CICD_METADATA
+      schemas:
+      - DCM_CONFIG
+      project_name: MY_PROJECT777_CICD_METADATA.DCM_CONFIG.DCM_MY_PROJECT777_DCM_PROJECT
+      project_owner: pseudo_ACCOUNTADMIN
+      roles:
+        DBA_ADMIN: DBA_ADMIN
+        DBA_FR: DBA_FR
+      is_default_target: true
+    main:
+      environment: main
+      env_suffix: _main
+      database: MY_PROJECT777_DEVOPS_DB_main
+      schemas:
+      - MANAGEMENT
+      project_name: MY_PROJECT777_CICD_METADATA.DCM_CONFIG.DCM_MY_PROJECT777_MAIN
+      project_owner: pseudo_ACCOUNTADMIN
+      roles:
+        DBA_ADMIN: DBA_ADMIN
+        DBA_FR: DBA_FR
+      is_default_target: false
+    qa:
+      environment: qa
+      env_suffix: _qa
+      database: MY_PROJECT777_DEVOPS_DB_qa
+      schemas:
+      - MANAGEMENT
+      project_name: MY_PROJECT777_CICD_METADATA.DCM_CONFIG.DCM_MY_PROJECT777_QA
+      project_owner: pseudo_ACCOUNTADMIN
+      roles:
+        DBA_ADMIN: DBA_ADMIN
+        DBA_FR: DBA_FR
+      is_default_target: false
