@@ -1,0 +1,74 @@
+name: Auto Assign Reviewers
+on:
+  pull_request:
+    types: [opened, ready_for_review]
+    branches:
+      - 'main'
+      - 'qa'
+      - 'cicd'
+
+jobs:
+  add-reviewers:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Assign branch-specific reviewers
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const targetBranch = context.payload.pull_request.base.ref;
+            const branchConfig = {
+              "main": {
+                            "reviewers": [
+                                          "greatbat67"
+                            ],
+                            "teams": [
+                                          "platform-team"
+                            ]
+              },
+              "qa": {
+                            "reviewers": [
+                                          "greatbat67"
+                            ],
+                            "teams": [
+                                          "dev-team"
+                            ]
+              },
+              "cicd": {
+                            "reviewers": [
+                                          "greatbat67"
+                            ],
+                            "teams": []
+              }
+};
+
+            // Exact match first, then glob pattern match
+            let match = branchConfig[targetBranch];
+            if (!match) {
+              for (const [pattern, cfg] of Object.entries(branchConfig)) {
+                if (pattern.includes('*')) {
+                  const regex = new RegExp('^' + pattern.replace(/\*/g, '.*') + '$');
+                  if (regex.test(targetBranch)) {
+                    match = cfg;
+                    break;
+                  }
+                }
+              }
+            }
+
+            if (match) {
+              const params = {
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                pull_number: context.issue.number,
+              };
+              if (match.reviewers && match.reviewers.length > 0) {
+                params.reviewers = match.reviewers;
+              }
+              if (match.teams && match.teams.length > 0) {
+                params.team_reviewers = match.teams;
+              }
+              await github.rest.pulls.requestReviewers(params);
+              core.info(`Assigned reviewers for branch "${targetBranch}": ${JSON.stringify(match)}`);
+            } else {
+              core.info(`No reviewer config found for branch "${targetBranch}"`);
+            }
