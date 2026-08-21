@@ -1,0 +1,67 @@
+name: "Standard Tier: Automated Snowflake Delivery - Master"
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    branches:
+      - qa
+      - cicd
+      - main
+    paths:
+      - 'initialization_template/**'
+      - 'dcm_my_project777/**'
+  push:
+    branches:
+      - qa
+      - cicd
+      - main
+    paths:
+      - 'initialization_template/**'
+      - 'dcm_my_project777/**'
+
+permissions:
+  id-token: write 
+  contents: read
+
+jobs:
+  qa-environment-plan:
+    if: github.event_name == 'pull_request' && github.base_ref == 'qa'
+    uses: ./.github/workflows/snowflake-pipeline-qa.yml
+    with:
+      action_type: 'plan'
+    secrets: inherit
+
+  qa-environment-deploy:
+    if: github.event_name == 'push' && github.ref_name == 'qa'
+    uses: ./.github/workflows/snowflake-pipeline-qa.yml
+    with:
+      action_type: 'deploy'
+    secrets: inherit
+
+  cicd-environment-plan:
+    if: github.event_name == 'pull_request' && github.base_ref == 'cicd'
+    uses: ./.github/workflows/snowflake-pipeline-cicd.yml
+    with:
+      action_type: 'plan'
+    secrets: inherit
+
+  cicd-environment-deploy:
+    if: github.event_name == 'push' && github.ref_name == 'cicd'
+    uses: ./.github/workflows/snowflake-pipeline-cicd.yml
+    with:
+      action_type: 'deploy'
+    secrets: inherit
+
+  main-environment-plan:
+    if: github.event_name == 'pull_request' && github.base_ref == 'main'
+    uses: ./.github/workflows/snowflake-pipeline-main.yml
+    with:
+      action_type: 'plan'
+    secrets: inherit
+
+  main-environment-deploy:
+    if: github.event_name == 'push' && github.ref_name == 'main'
+    uses: ./.github/workflows/snowflake-pipeline-main.yml
+    with:
+      action_type: 'deploy'
+    secrets: inherit
