@@ -19,7 +19,8 @@ jobs:
             const branchConfig = {
               "main": {
                             "reviewers": [
-                                          "greatbat67"
+                                          "greatbat67",
+                                          "karthikr-63"
                             ],
                             "teams": [
                                           "platform-team"
@@ -27,7 +28,8 @@ jobs:
               },
               "qa": {
                             "reviewers": [
-                                          "greatbat67"
+                                          "greatbat67",
+                                          "karthikr-63"
                             ],
                             "teams": [
                                           "dev-team"
@@ -35,7 +37,8 @@ jobs:
               },
               "cicd": {
                             "reviewers": [
-                                          "greatbat67"
+                                          "greatbat67",
+                                          "karthikr-63"
                             ],
                             "teams": []
               }
